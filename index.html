@@ -20,8 +20,8 @@
             </header>
             <main class="container">
                 <div class="product-grid">
-                    <div v-for="(product, index) in sortedProducts"
-                            :key="index"
+                    <div v-for="product in sortedProducts"
+                            :key="product.link"
                             :class="['product-card', product.isAvailable ? 'available' : 'sold']"
                     >
                         <img :src="product.imageUrl" :alt="product.name" class="product-image" />
@@ -46,8 +46,7 @@
                 </p>
             </footer>
         </div>
-        <!-- Load products and the Vue app -->
-        <script src="static/products.js"></script>
+        <!-- The Vue app; it loads the items from static/products.json -->
         <script src="static/app.js"></script>
     </body>
 </html>
